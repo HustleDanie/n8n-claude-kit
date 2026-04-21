@@ -2,7 +2,10 @@
   "name": "n8n-claude-kit",
   "version": "0.1.0",
   "description": "One-command bootstrap for Claude Code + n8n MCP + n8n skills. Run /n8n-init in any folder to scaffold a ready-to-build n8n project in under 90 seconds.",
-  "author": "FinAgent Developer",
+  "author": {
+    "name": "FinAgent Developer",
+    "email": "maduvybes@gmail.com"
+  },
   "homepage": "https://github.com/HustleDanie/n8n-claude-kit",
   "license": "MIT",
   "keywords": ["n8n", "automation", "mcp", "workflow", "no-code"]
