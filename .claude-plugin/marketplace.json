@@ -1,0 +1,21 @@
+{
+  "name": "n8n-claude-kit",
+  "owner": {
+    "name": "FinAgent Developer",
+    "url": "https://github.com/HustleDanie"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Marketplace hosting the n8n-claude-kit plugin."
+  },
+  "plugins": [
+    {
+      "name": "n8n-claude-kit",
+      "source": "./",
+      "description": "Zero-to-workflow n8n scaffolding for Claude Code. Bundles n8n skills, subagents, and a /n8n-init command that prompts for project description + n8n credentials and writes CLAUDE.md and .mcp.json in under 90 seconds.",
+      "version": "0.1.0",
+      "category": "automation",
+      "tags": ["n8n", "mcp", "workflow", "scaffold"]
+    }
+  ]
+}

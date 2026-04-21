@@ -1,0 +1,36 @@
+# n8n project
+
+## Project goal
+{{PROJECT_DESCRIPTION}}
+
+## Mandatory build loop (never skip)
+1. Invoke the matching skill first — `n8n-mcp-tools-expert`, `n8n-workflow-patterns`, `n8n-node-configuration`, `n8n-validation-expert`, `n8n-expression-syntax`, `n8n-code-javascript`, `n8n-code-python`.
+2. Discover nodes: `search_nodes` → `get_node` (detail="standard").
+3. Pull real schemas via `get_node` — never hand-write node configs from memory.
+4. Validate each node: `validate_node(profile="runtime")`.
+5. Create workflow: `n8n_create_workflow`.
+6. Validate whole workflow: `n8n_validate_workflow`.
+7. Iterate via `n8n_update_partial_workflow` — never one-shot.
+8. Activate: `n8n_update_partial_workflow` with `activateWorkflow` operation.
+
+## Critical gotcha: nodeType format differs by tool
+- search / validate tools use short prefix: `nodes-base.slack`
+- workflow tools use full prefix: `n8n-nodes-base.slack`
+- LangChain nodes: `nodes-langchain.agent` vs `@n8n/n8n-nodes-langchain.agent`
+
+`search_nodes` returns both formats — use `nodeType` for search/validate and `workflowNodeType` for workflow tools.
+
+## Skills to invoke (by task)
+- Building nodes and connections → `n8n-workflow-patterns`, `n8n-mcp-tools-expert`, `n8n-node-configuration`
+- Validating configs and workflows → `n8n-validation-expert`
+- Writing expressions in node fields → `n8n-expression-syntax`
+- Writing JavaScript in Code nodes → `n8n-code-javascript`
+- Writing Python in Code nodes → `n8n-code-python`
+
+## Subagents available
+- `n8n-workflow-builder` — orchestrates the build loop end-to-end
+- `n8n-workflow-validator` — runs validation profiles on an existing workflow
+- `n8n-workflow-deployer` — handles iterative updates, activation, and execution checks
+
+## Credentials
+This project's n8n instance URL and API key are in `./.mcp.json`. `.mcp.json` is gitignored — never commit it.
